@@ -1,0 +1,500 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Design tokens (color palette) */
+:root {
+  --color-primary: #2563EB; /* blue */
+  --color-primary-hover: #1E40AF;
+  --color-primary-active: #163377;
+  --color-accent: #0EA5E9; /* cyan */
+  --color-accent-hover: #0891B2;
+
+  --color-bg: #FBFBFB;
+  --color-chat-surface: #FFFFFF;
+  --color-sidebar: #F0F4F8;
+  --color-surface-2: #F8FAFC;
+  --color-sidebar-zephyr: #D4AF37; /* mustard / gold */
+  --color-sidebar-text: #1F2937; /* dark text for sidebar on mustard bg */
+  --color-burnt-orange: #CC5500; /* burnt orange */
+  --color-bg-yellow: rgba(244,208,63,0.04); /* subtle yellow overlay */
+
+  --color-bubble-self: #DCF8C6;
+  --color-bubble-self-variant: #BEEAAE;
+  --color-bubble-other: #F1F3F5;
+  --color-bubble-other-variant: #E6EAEE;
+
+  --color-border: #E2E8F0;
+  --color-shadow: rgba(15, 23, 42, 0.06);
+
+  --color-success: #16A34A;
+  --color-danger: #DC2626;
+
+  --color-text-main: #1F2937;
+  --color-text-muted: #6B7280;
+  --color-username: var(--color-primary);
+
+  --focus-ring: 0 0 0 3px rgba(37,99,235,0.15);
+  /* Button theme (purple background, yellowish text) */
+  --btn-bg: #6B21A8; /* purple-700 */
+  --btn-bg-hover: #5B1890; /* purple-800 */
+  --btn-bg-active: #4C106E;
+  --btn-fg: #FCD34D; /* yellow-300 */
+  /* UI overlay / hover colors (adapted in dark mode) */
+  --hover-overlay: rgba(0,0,0,0.04);
+  --card-border-alpha: rgba(15,23,42,0.03);
+  --card-shadow-alpha: rgba(2,6,23,0.08);
+}
+
+/* Glow variables used in header / controls */
+:root {
+  --glow-color: var(--color-primary);
+  --glow-text-shadow: 0 1px 8px rgba(37,99,235,0.06);
+  --glow-box-shadow: 0 6px 18px rgba(37,99,235,0.06);
+}
+
+/* Dark theme overrides - add the `dark` class to <html> or <body> to enable */
+.dark {
+  --color-bg: #061226; /* deep navy (no neutral grey) */
+  --color-chat-surface: #071827; /* rich midnight blue */
+  --color-sidebar: #04242a; /* deep teal-blue */
+  --color-surface-2: #072033; /* slightly lighter surface */
+  --color-sidebar-zephyr: #0A7F6B; /* teal accent (non-grey) */
+  --color-sidebar-text: #E6FFFA; /* warm off-white for contrast */
+
+  --color-bubble-self: #073032; /* dark teal bubble */
+  --color-bubble-self-variant: #06424a;
+  --color-bubble-other: #071A27; /* deep blue-black (not grey) */
+  --color-bubble-other-variant: #05121A;
+
+  --color-border: rgba(125,211,252,0.06); /* subtle cyan border */
+  --color-shadow: rgba(2,6,23,0.7);
+
+  --color-text-main: #E6F7FF; /* near-white with cool tint */
+  --color-text-muted: #7FD3E6; /* muted cyan instead of grey */
+  --color-username: #7DD3FC; /* light cyan */
+
+  --btn-bg: #06b6d4; /* cyan */
+  --btn-bg-hover: #0891b2;
+  --btn-bg-active: #066c7a;
+  --btn-fg: #031124; /* keep readable contrast on bright buttons */
+
+  --hover-overlay: rgba(255,255,255,0.02);
+  --card-border-alpha: rgba(125,211,252,0.04);
+  --card-shadow-alpha: rgba(2,6,23,0.6);
+
+  --color-bg-yellow: rgba(244,208,63,0.02);
+
+  --glow-color: #7DD3FC;
+  --glow-text-shadow: 0 1px 12px rgba(125,211,252,0.08);
+  --glow-box-shadow: 0 8px 22px rgba(125,211,252,0.06);
+}
+
+/* Dark mode removed - app uses a single light theme */
+
+/* In dark mode use blue accents for header, user controls and online list */
+
+/* Chat app styles */
+body {
+  /* subtle yellowish accent over the main background */
+  background: linear-gradient(180deg, var(--color-bg-yellow, rgba(244,208,63,0.04)), var(--color-bg));
+  color: var(--color-text-main);
+}
+
+.chat-container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 18px;
+}
+
+/* Sidebar -- apply zephyr background (both light and dark) */
+.sidebar {
+  background: var(--color-sidebar-zephyr);
+  color: var(--color-sidebar-text);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.chat-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.chat-header .user-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.online-list {
+  margin-bottom: 8px;
+  color: var(--color-text-muted);
+}
+
+.messages {
+  height: 60vh;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: var(--color-chat-surface);
+  box-shadow: 0 1px 4px var(--color-shadow);
+}
+
+.no-messages {
+  color: var(--color-text-muted);
+}
+
+.message-row {
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.message-row .align {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.message-row.mine .align {
+  justify-content: flex-end;
+}
+
+.message-bubble {
+  max-width: 75%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--color-bubble-other);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+}
+
+.message-bubble.mine {
+  background: var(--color-bubble-self);
+}
+
+.message-author {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--color-username);
+}
+
+.message-text {
+  white-space: pre-wrap;
+  line-height: 1.35;
+}
+
+.message-time {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 8px;
+}
+
+.typing-indicator {
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.message-input-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.message-input {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  outline: none;
+}
+
+.message-input:focus {
+  box-shadow: var(--focus-ring);
+  border-color: var(--color-primary);
+}
+
+.send-button {
+  background: linear-gradient(180deg,var(--btn-bg),var(--btn-bg-hover));
+  color: var(--btn-fg);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.send-button:hover { background: linear-gradient(180deg,var(--btn-bg-hover),var(--btn-bg-active)); }
+.send-button:active { background: linear-gradient(180deg,var(--btn-bg-active),var(--btn-bg-hover)); transform: translateY(1px); }
+
+.btn-primary {
+  background: linear-gradient(180deg,var(--btn-bg),var(--btn-bg-hover));
+  color: var(--btn-fg);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-primary:hover { background: linear-gradient(180deg,var(--btn-bg-hover),var(--btn-bg-active)); box-shadow: 0 10px 30px rgba(107,33,168,0.12); transform: translateY(-2px); }
+.btn-accent {
+  background: linear-gradient(180deg,var(--btn-bg),var(--btn-bg-hover));
+  color: var(--btn-fg);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.input {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: var(--color-chat-surface);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 10px 40px var(--color-shadow);
+}
+
+/* Modal entrance animation */
+.modal-overlay {
+  backdrop-filter: blur(4px);
+  animation: overlay-fade .18s ease both;
+}
+
+.modal {
+  transform: translateY(8px) scale(.995);
+  opacity: 0;
+  animation: modal-pop .28s cubic-bezier(.2,.9,.27,1) both;
+}
+
+@keyframes overlay-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-pop {
+  0% { opacity: 0; transform: translateY(12px) scale(.98); }
+  60% { opacity: 1; transform: translateY(-6px) scale(1.01); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Modal header and close */
+.modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+.modal-title { margin:0; font-size:1.125rem; }
+.modal-close { background:transparent; border:none; font-size:20px; cursor:pointer; color:var(--color-text-muted); padding:6px; border-radius:6px; }
+.modal-close:hover { background: var(--hover-overlay); transform: rotate(90deg); transition: transform .18s ease, background .12s ease; }
+
+/* Tabs */
+.tabs { display:flex; gap:8px; margin-bottom:12px; }
+.tab-btn { flex:1; padding:10px; border-radius:8px; border:none; cursor:pointer; font-weight:700; position:relative; overflow:hidden; transition: background .15s ease, color .12s ease, transform .08s ease; }
+.tab-btn--active { background: linear-gradient(90deg,var(--color-primary),var(--color-accent)); color:#fff; box-shadow: 0 6px 18px rgba(37,99,235,0.12); }
+.tab-btn--inactive { background: transparent; color:var(--color-text-muted); border:1px solid transparent; }
+.tab-btn:active { transform: translateY(1px); }
+
+.tab-content { animation: tab-fade .22s ease both; }
+@keyframes tab-fade { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+
+/* Buttons and loading */
+.btn-primary { background: linear-gradient(180deg,var(--btn-bg),var(--btn-bg-hover)); color:var(--btn-fg); border:none; padding:8px 12px; border-radius:8px; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:8px; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(107,33,168,0.16); }
+.btn-primary.loading { pointer-events:none; opacity:0.9; }
+
+.spinner { width:14px; height:14px; border-radius:50%; border:2px solid rgba(255,255,255,0.25); border-top-color: var(--btn-fg); animation: spin .9s linear infinite; display:inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Card hover lift */
+.card { transition: transform .16s cubic-bezier(.2,.9,.27,1), box-shadow .16s ease, background .12s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(2,6,23,0.06); }
+
+/* Found list */
+.found-list { max-height:300px; overflow-y:auto; padding-right:8px; }
+
+/* Copy box and toast */
+.room-id-wrap { position:relative; display:inline-block; }
+.room-id-box { font-size:12px; padding:10px; background:var(--color-surface-2); border-radius:8px; font-family:monospace; word-break:break-all; cursor:text; transition: box-shadow .12s ease, transform .12s ease; }
+.room-id-box:active { transform: translateY(1px); }
+.copy-btn { margin-top:8px; padding:6px 12px; border-radius:8px; }
+.copy-toast { position:absolute; right:8px; top:-34px; background:var(--color-success); color:#fff; padding:6px 10px; border-radius:8px; font-size:12px; box-shadow:0 6px 18px rgba(16,185,129,0.12); animation: toast-pop .9s cubic-bezier(.2,.9,.27,1); }
+@keyframes toast-pop { 0% { opacity:0; transform: translateY(8px) scale(.98); } 60% { opacity:1; transform: translateY(-4px) scale(1.02); } 100% { transform: translateY(0) scale(1); } }
+
+/* Small helpers */
+.form-row { display:flex; gap:8px; align-items:center; margin-bottom:12px; }
+.found-meta { font-size:12px; color:var(--color-text-muted); margin-bottom:8px; }
+
+/* Login / Auth styles */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(37,99,235,0.04), rgba(14,165,233,0.02));
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-chat-surface);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 12px 40px var(--card-shadow-alpha);
+  border: 1px solid var(--card-border-alpha);
+  transform-origin: center;
+  animation: card-pop .36s cubic-bezier(.2,.9,.27,1) both;
+}
+
+.login-hero { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.login-logo { width:44px; height:44px; border-radius:10px; background:linear-gradient(135deg,var(--color-primary),var(--color-accent)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; box-shadow:0 6px 18px rgba(37,99,235,0.12); transform: translateY(0); }
+.login-title { font-size:1.125rem; margin:0; }
+.login-sub { font-size:12px; color:var(--color-text-muted); }
+
+.login-form { display:flex; flex-direction:column; gap:12px; }
+.auth-input { width:100%; padding:12px; border-radius:10px; border:1px solid var(--color-border); background:transparent; outline:none; box-sizing:border-box; }
+.auth-input:focus { box-shadow: var(--focus-ring); border-color: var(--color-primary); }
+
+.auth-actions { display:flex; gap:8px; align-items:center; }
+.btn-plain { background: linear-gradient(180deg,var(--btn-bg),var(--btn-bg-hover)); color: var(--btn-fg); border: 1px solid rgba(255,255,255,0.04); padding:10px 12px; border-radius:10px; cursor:pointer; }
+
+.auth-error { color: var(--color-danger); background: rgba(220,38,38,0.06); padding:8px 10px; border-radius:8px; border:1px solid rgba(220,38,38,0.08); font-size:13px; animation: error-pop .36s ease both; }
+
+@keyframes card-pop {
+  0% { opacity:0; transform: translateY(12px) scale(.995); }
+  60% { opacity:1; transform: translateY(-6px) scale(1.005); }
+  100% { opacity:1; transform: translateY(0) scale(1); }
+}
+
+@keyframes error-pop {
+  0% { opacity:0; transform: translateY(-6px); }
+  100% { opacity:1; transform: translateY(0); }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .modal, .modal-overlay, .login-card, .card, .tab-content, .copy-toast { animation: none !important; transition: none !important; }
+}
+
+
+
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab-btn { flex: 1; padding: 10px; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; }
+.tab-btn--active { background: var(--color-primary); color: #fff; }
+.tab-btn--inactive { background: var(--color-surface-2); color: var(--color-text-main); }
+
+.card { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: 6px; padding: 12px; }
+.card + .card { margin-top: 8px; }
+.card { border-left: 4px solid rgba(0,0,0,0); }
+.card.accent { border-left-color: var(--color-burnt-orange); }
+.small-muted { font-size: 12px; color: var(--color-text-muted); }
+.copy-box { font-size: 12px; padding: 10px; background: var(--color-surface-2); border-radius: 6px; font-family: monospace; word-break: break-all; cursor: pointer; }
+
+.room-card { display:flex; justify-content:space-between; align-items:center; padding:10px; border-radius:6px; cursor:pointer; transition: background .12s ease; border:1px solid var(--color-border); background: var(--color-surface-2); }
+.room-card:hover { background: var(--color-bubble-other-variant); }
+.room-card { border-left: 4px solid rgba(0,0,0,0); }
+.room-card.accent { border-left-color: var(--color-burnt-orange); box-shadow: 0 8px 20px rgba(204,85,0,0.04); }
+.room-card--primary { background: var(--color-surface-2); }
+.room-card--created { background: var(--color-surface-2); }
+.room-card--joined { background: var(--color-surface-2); }
+
+.room-badge { font-size: 10px; color: var(--color-text-muted); margin-top:4px; }
+.room-badge.accent { color: var(--color-burnt-orange); font-weight:700; }
+
+/* Theme indicator */
+.theme-indicator { font-size: 13px; color: var(--color-text-muted); margin-left: 8px; }
+
+
+.btn-plain {
+  background: linear-gradient(180deg,var(--btn-bg),var(--btn-bg-hover));
+  color: var(--btn-fg);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Highlight / glow for header labels, user controls and online list */
+.chat-header h2,
+.chat-header .user-controls span strong,
+.user-controls button,
+.online-list strong {
+  color: var(--glow-color);
+  text-shadow: var(--glow-text-shadow);
+}
+
+.user-controls button {
+  box-shadow: var(--glow-box-shadow);
+}
+
